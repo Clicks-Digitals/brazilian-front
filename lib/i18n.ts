@@ -42,9 +42,9 @@ export const MESSAGES = {
     correspondence: "Correspondence",
     joinTheHouseList: "Join the house list",
     newsletterBlurb: "Occasional notes on roast, origin lots, and what is new on the shelf.",
-    heroEyebrow: "Coffee from Brazil. Roasted for Jordan.",
+    heroEyebrow: "Brazilian Coffee House",
     heroCopy:
-      "Turkish, filter, espresso, and capsule coffees from a house established in {year}. No bitterness in the story — just the cup the house has roasted for decades.",
+      "Coffee from Brazil, roasted for Jordan — a house with roots in Kuwait since {year}.",
     scrollToBrew: "Scroll to brew",
     statArabica: "100% Arabica",
     statJordan: "Roasted in Jordan",
@@ -306,9 +306,8 @@ export const MESSAGES = {
     correspondence: "النشرة",
     joinTheHouseList: "انضم إلى قائمة البيت",
     newsletterBlurb: "ملاحظات بين حين وآخر عن التحميص، المحاصيل، وما الجديد على الرف.",
-    heroEyebrow: "قهوة من البرازيل. محمّصة للأردن.",
-    heroCopy:
-      "قهوة تركية وفلتر وإسبريسو وكبسولات من بيت تأسس عام {year}. لا مرارة في الحكاية — فقط الفنجان الذي يحمّصه البيت منذ عقود.",
+    heroEyebrow: "Brazilian Coffee House",
+    heroCopy: "قهوة من البرازيل، محمصة للأردن – بيت جذوره في الكويت منذ {year}.",
     scrollToBrew: "انتقل للتحضير",
     statArabica: "١٠٠٪ أرابيكا",
     statJordan: "محمّصة في الأردن",

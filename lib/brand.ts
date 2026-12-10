@@ -11,6 +11,7 @@ export const BRAND = {
   website: "https://braziliancoffeehouse.com",
   instagram: "https://www.instagram.com/brazilian_coffee_house/",
   logo: "/assets/brand/logo.png",
+  logoLockup: "/assets/brand/logo-lockup.png",
   currency: "JOD",
   currencySymbol: "JD",
   story:

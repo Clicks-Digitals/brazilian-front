@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandPattern } from "@/components/brand/brand-pattern";
 import { NewsletterForm } from "@/features/storefront/newsletter-form";
 import { useLocale } from "@/features/i18n/locale-provider";
 import { BRAND } from "@/lib/brand";
@@ -26,13 +27,14 @@ export function Footer({
   const about = locale === "ar" ? t("aboutBody") : settings.about || BRAND.about;
 
   return (
-    <footer className="bg-forest text-cream">
+    <footer className="relative overflow-hidden bg-forest text-cream">
+      <BrandPattern kind="waves" className="absolute -end-8 top-10 w-[min(40vw,16rem)] opacity-25" />
+      <BrandPattern kind="dots" className="absolute -start-10 bottom-0 w-[min(36vw,14rem)] opacity-20" />
       <div className="h-px bg-gold/40" />
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-20">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-20">
         <div className="space-y-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BRAND.logo} alt={houseName} className="size-16" />
-          <p className="font-display text-2xl text-cream">{houseName}</p>
+          <img src={BRAND.logoLockup} alt={houseName} className="h-14 w-auto max-w-[16rem]" />
           <p className="text-sm leading-relaxed text-cream">{about}</p>
           <p className="text-[11px] uppercase tracking-[0.18em] text-gold">
             {t("statEst", { year: BRAND.established })} · {t("jordan")} {BRAND.jordanSince}

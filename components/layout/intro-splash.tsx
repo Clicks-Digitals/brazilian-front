@@ -34,7 +34,7 @@ export function IntroSplash() {
   return (
     <div className="intro-splash" aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={BRAND.logo} alt="" className="intro-splash-logo" />
+      <img src={BRAND.logoLockup} alt="" className="intro-splash-logo" />
     </div>
   );
 }

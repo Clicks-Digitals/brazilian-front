@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandPattern } from "@/components/brand/brand-pattern";
 import { Button } from "@/components/ui/button";
 import { SmartImage } from "@/components/ui/smart-image";
 import { ProductGrid } from "@/features/shop/product-card";
@@ -24,8 +25,10 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
   const { t } = useLocale();
   if (!categories.length) return null;
   return (
-    <section id="home-categories" className="relative bg-forest py-14 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section id="home-categories" className="relative overflow-hidden bg-forest py-14 md:py-24">
+      <BrandPattern kind="waves" className="absolute -end-12 top-8 w-[min(42vw,17rem)] opacity-[0.22]" />
+      <BrandPattern kind="dots" className="absolute -start-10 bottom-4 w-[min(36vw,14rem)] opacity-[0.18]" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="category-cover flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
           <div>
             <p className="eyebrow text-gold">{t("shopByCategory")}</p>
@@ -96,7 +99,8 @@ export function PromoBanner({ banners }: { banners: Banner[] }) {
   const { t } = useLocale();
   const banner = banners[0];
   return (
-    <section id="home-banner" className="relative my-8 w-full overflow-x-clip bg-forest text-cream">
+    <section id="home-banner" className="relative my-8 w-full overflow-hidden bg-forest text-cream">
+      <BrandPattern kind="waves" className="absolute -start-8 top-6 w-[min(40vw,16rem)] opacity-[0.2]" />
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24">
         <div className="relative z-20 max-w-xl">
           <p className="eyebrow text-gold">{t("season")}</p>
@@ -129,7 +133,7 @@ export function PromoBanner({ banners }: { banners: Banner[] }) {
               fit="cover"
               className="aspect-[4/5] w-full"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2c22]/75 via-transparent to-[#0f2c22]/25" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-dark/75 via-transparent to-forest-dark/25" />
             <span className="absolute start-4 top-4 rounded-full bg-gold px-3.5 py-1.5 text-[10px] font-bold text-forest-dark">
               {t("statArabica")}
             </span>
@@ -174,8 +178,9 @@ export function JournalGrid({ articles }: { articles: Article[] }) {
   const { t } = useLocale();
   const notes = articles.slice(0, 3);
   return (
-    <section className="border-y border-cream/10 bg-forest py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="relative overflow-hidden border-y border-cream/10 bg-forest py-20 md:py-28">
+      <BrandPattern kind="dots" className="absolute -end-8 top-10 w-[min(36vw,15rem)] opacity-[0.2]" />
+      <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex items-end justify-between gap-4" data-reveal>
           <div>
             <p className="eyebrow text-gold">{t("articles")}</p>
@@ -234,8 +239,10 @@ export function JournalGrid({ articles }: { articles: Article[] }) {
 export function NewsletterBand() {
   const { t } = useLocale();
   return (
-    <section className="bg-forest py-20 text-cream md:py-24" data-reveal>
-      <div className="mx-auto flex max-w-xl flex-col items-center px-6 text-center">
+    <section className="relative overflow-hidden bg-forest py-20 text-cream md:py-24" data-reveal>
+      <BrandPattern kind="waves" className="absolute -end-6 top-8 w-[min(38vw,14rem)] opacity-[0.22]" />
+      <BrandPattern kind="dots" className="absolute -start-8 bottom-0 w-[min(34vw,13rem)] opacity-[0.18]" />
+      <div className="relative mx-auto flex max-w-xl flex-col items-center px-6 text-center">
         <p className="eyebrow text-gold">{t("correspondence")}</p>
         <h2 className="font-display mt-3 text-3xl md:text-4xl">{t("joinTheHouseList")}</h2>
         <p className="font-subtitle mt-3 mb-8 max-w-md text-cream">

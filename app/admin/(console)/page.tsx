@@ -29,7 +29,7 @@ function chartLabel(value: string): string {
   return value.length >= 10 ? value.slice(5, 10) : value;
 }
 
-const SLICE = ["#1b4a38", "#d4b46a", "#14362a", "#6b645c", "#c9a75a"];
+const SLICE = ["#164734", "#dab06a", "#0d291e", "#6b645c", "#c49a58"];
 
 function BarChart({ data }: { data: Array<{ label: string; value: number }> }) {
   if (!data.length) return <p className="text-sm text-muted">No chart data for this range.</p>;
@@ -48,7 +48,7 @@ function BarChart({ data }: { data: Array<{ label: string; value: number }> }) {
               width={Math.max(bar - 16, 8)}
               height={height}
               rx="8"
-              fill={i % 2 === 0 ? "#1b4a38" : "#d4b46a"}
+              fill={i % 2 === 0 ? "#164734" : "#dab06a"}
             />
             <text x={i * bar + bar / 2} y={186} textAnchor="middle" fontSize="10" fill="#6B645C">
               {chartLabel(item.label)}

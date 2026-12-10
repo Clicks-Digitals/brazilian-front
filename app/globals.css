@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --forest: #1b4a38;
-  --forest-dark: #0f2c22;
-  --gold: #d4b46a;
+  --forest: #164734;
+  --forest-dark: #0d291e;
+  --gold: #dab06a;
   --cream: #ffffff;
   --linen: #e7f0ea;
   --paper: #ffffff;
@@ -299,9 +299,17 @@ body:has(.announcement-bar) .site-header {
   border-radius: 999px;
 }
 
+.nav-logo-lockup {
+  display: block;
+  height: 2.55rem;
+  width: auto;
+  max-width: 15.5rem;
+  object-fit: contain;
+}
+
 .nav-logo-overlay {
   box-shadow:
-    0 0 0 1px rgba(212, 180, 106, 0.45),
+    0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent),
     0 8px 18px rgba(0, 0, 0, 0.28);
 }
 
@@ -674,6 +682,11 @@ body:has(.announcement-bar) .site-header {
     height: 3rem;
   }
 
+  .nav-logo-lockup {
+    height: 2.85rem;
+    max-width: 17rem;
+  }
+
   .nav-categories-row {
     display: block;
   }
@@ -806,7 +819,7 @@ html[dir="rtl"] .origin-pin-name {
 }
 
 .intro-splash-logo {
-  width: min(46vw, 10.5rem);
+  width: min(78vw, 22rem);
   height: auto;
   animation: intro-logo 0.9s ease both;
 }

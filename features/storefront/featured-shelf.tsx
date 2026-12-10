@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandPattern } from "@/components/brand/brand-pattern";
 import { ProductCard } from "@/features/shop/product-card";
 import { useLocale } from "@/features/i18n/locale-provider";
 import type { Product } from "@/types/api";
@@ -16,8 +17,9 @@ export function FeaturedShelf({ products }: { products: Product[] }) {
   const items = usable.filter((product) => product.slug !== espresso?.slug).slice(0, 5);
 
   return (
-    <section id="home-featured" className="bg-forest py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="home-featured" className="relative overflow-hidden bg-forest py-20 md:py-24">
+      <BrandPattern kind="dots" className="absolute -start-8 top-12 w-[min(36vw,14rem)] opacity-[0.18]" />
+      <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex items-end justify-between gap-4" data-reveal>
           <div>
             <p className="eyebrow text-gold">{t("theShelf")}</p>

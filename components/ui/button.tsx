@@ -12,7 +12,7 @@ const styles = {
   primary: "bg-forest text-cream hover:bg-forest-dark",
   secondary: "border border-ink/20 bg-transparent text-ink hover:border-forest hover:text-forest",
   ghost: "text-ink hover:text-forest",
-  gold: "bg-gold font-bold text-forest-dark hover:bg-[#c9a75a]",
+  gold: "bg-gold font-bold text-forest-dark hover:bg-[#c49a58]",
   danger: "bg-ink text-cream hover:bg-[#3a2f28]",
 };
 

@@ -7,7 +7,7 @@ function fieldSurface(tone: FieldTone) {
   return cn(
     "w-full min-h-12 border px-4 py-3 text-base outline-none transition",
     tone === "forest"
-      ? "rounded-full border-cream/40 bg-transparent text-cream caret-cream placeholder:text-cream/70 focus:border-cream [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#1b4a38] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--cream)]"
+      ? "rounded-full border-cream/40 bg-transparent text-cream caret-cream placeholder:text-cream/70 focus:border-cream [&:-webkit-autofill]:shadow-[inset_0_0_0_1000px_#164734] [&:-webkit-autofill]:[-webkit-text-fill-color:var(--cream)]"
       : "border-ink/15 bg-white text-forest placeholder:text-muted/70 focus:border-gold",
   );
 }

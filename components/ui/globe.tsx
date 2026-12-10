@@ -31,7 +31,7 @@ type GlobeApi = GlobeMethods & {
   renderer: () => { domElement: HTMLElement; setPixelRatio: (value: number) => void };
 };
 
-const GOLD = "#d4b46a";
+const GOLD = "#dab06a";
 const ATMOSPHERE = "#8ec4e8";
 const VIEW_ALTITUDE = 2.2;
 const EARTH_TEXTURE = "/assets/earth-blue-marble.jpg";

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandPattern } from "@/components/brand/brand-pattern";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/features/i18n/locale-provider";
 import { BRAND, branchTelHref } from "@/lib/brand";
@@ -18,7 +19,7 @@ export function AboutView() {
           alt={houseName}
           className="absolute inset-0 h-full w-full object-cover object-[center_28%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f2c22]/92 via-[#0f2c22]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-dark/92 via-forest-dark/35 to-transparent" />
         <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-6 pb-16 pt-28 md:pb-24">
           <p className="font-display text-3xl leading-none tracking-[-0.03em] md:text-5xl">{houseName}</p>
           {locale === "en" ? (
@@ -39,8 +40,9 @@ export function AboutView() {
         </div>
       </section>
 
-      <section className="bg-forest py-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:grid-cols-2 md:gap-16">
+      <section className="relative overflow-hidden bg-forest py-16 md:py-24">
+        <BrandPattern kind="waves" className="absolute -end-8 top-10 w-[min(40vw,16rem)] opacity-[0.2]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 md:grid-cols-2 md:gap-16">
           <div className="relative pb-10 md:pb-14" data-reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#eff5f1] md:aspect-[5/6]">
               {/* eslint-disable-next-line @next/next/no-img-element */}

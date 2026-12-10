@@ -18,13 +18,7 @@ function LogoMark({ overlay }: { overlay: boolean }) {
   return (
     <Link href="/" className="nav-brand" aria-label={BRAND.name}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={BRAND.logo} alt="" className={cn("nav-logo", overlay && "nav-logo-overlay")} />
-      <span className="nav-wordmark">
-        <span className="nav-brand-ar" dir="rtl" lang="ar">
-          بيت البن البرازيلي
-        </span>
-        <span className="nav-brand-name">Brazilian Coffee House</span>
-      </span>
+      <img src={BRAND.logoLockup} alt="" className={cn("nav-logo-lockup", overlay && "nav-logo-overlay")} />
     </Link>
   );
 }

@@ -33,10 +33,10 @@ export function HeroSlider({ banners: _banners }: { banners: Banner[] }) {
           loop
           playsInline
           preload="metadata"
-          poster="/assets/hero/hero-poster.jpg"
+          poster="/assets/hero/hero-poster.jpg?v=2"
           aria-hidden
         >
-          <source src="/assets/hero/hero.mp4" type="video/mp4" />
+          <source src="/assets/hero/hero.mp4?v=2" type="video/mp4" />
         </video>
         <div
           className={cn(

@@ -510,6 +510,17 @@ body:has(.announcement-bar) .site-header {
   margin-top: 0;
 }
 
+.hero-film {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.hero-film::-webkit-media-controls-start-playback-button,
+.hero-film::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 .hero-stage {
   background: var(--forest);
   min-height: 100svh;

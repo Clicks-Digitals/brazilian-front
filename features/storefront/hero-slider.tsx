@@ -1,10 +1,89 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { useLocale } from "@/features/i18n/locale-provider";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/cn";
 import type { Banner } from "@/types/api";
+
+const HERO_DESKTOP = "/assets/hero/hero.mp4?v=3";
+const HERO_MOBILE = "/assets/hero/hero-mobile.mp4?v=3";
+const HERO_POSTER = "/assets/hero/hero-poster.jpg?v=3";
+
+function heroSrc() {
+  if (typeof window === "undefined") return HERO_MOBILE;
+  return window.matchMedia("(max-width: 767px)").matches ? HERO_MOBILE : HERO_DESKTOP;
+}
+
+function HeroFilm() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const src = heroSrc();
+    if (video.getAttribute("src") !== src) {
+      video.src = src;
+      video.load();
+    }
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "true");
+
+    const play = () => {
+      const attempt = video.play();
+      if (attempt) attempt.catch(() => {});
+    };
+
+    play();
+    video.addEventListener("loadeddata", play);
+    video.addEventListener("canplay", play);
+    video.addEventListener("canplaythrough", play);
+
+    const onInteract = () => play();
+    window.addEventListener("touchstart", onInteract, { passive: true });
+    window.addEventListener("click", onInteract);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) play();
+        else video.pause();
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(video);
+
+    return () => {
+      video.removeEventListener("loadeddata", play);
+      video.removeEventListener("canplay", play);
+      video.removeEventListener("canplaythrough", play);
+      window.removeEventListener("touchstart", onInteract);
+      window.removeEventListener("click", onInteract);
+      io.disconnect();
+    };
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      className="hero-film absolute inset-0 h-full w-full object-cover"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      poster={HERO_POSTER}
+      src={HERO_MOBILE}
+      aria-hidden
+    />
+  );
+}
 
 export function HeroSlider({ banners: _banners }: { banners: Banner[] }) {
   const { locale, t } = useLocale();
@@ -24,20 +103,9 @@ export function HeroSlider({ banners: _banners }: { banners: Banner[] }) {
     <>
       <section
         data-hero
-        className="home-hero relative isolate min-h-[68svh] overflow-hidden md:min-h-[calc(100svh-var(--nav-h))]"
+        className="home-hero relative isolate h-[68svh] min-h-[68svh] overflow-hidden md:h-[calc(100svh-var(--nav-h))] md:min-h-[calc(100svh-var(--nav-h))]"
       >
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/assets/hero/hero-poster.jpg?v=2"
-          aria-hidden
-        >
-          <source src="/assets/hero/hero.mp4?v=2" type="video/mp4" />
-        </video>
+        <HeroFilm />
         <div
           className={cn(
             "absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/15",
@@ -47,7 +115,7 @@ export function HeroSlider({ banners: _banners }: { banners: Banner[] }) {
 
         <div
           className={cn(
-            "relative z-10 mx-auto flex min-h-[68svh] w-full max-w-[80rem] items-end px-6 py-12 md:min-h-[calc(100svh-var(--nav-h))] md:px-10 md:py-20",
+            "relative z-10 mx-auto flex h-full w-full max-w-[80rem] items-end px-6 py-12 md:px-10 md:py-20",
             isAr ? "justify-end" : "justify-start",
           )}
         >

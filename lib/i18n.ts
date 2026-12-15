@@ -340,7 +340,7 @@ export const MESSAGES = {
     aboutUs: "من نحن",
     exportCollection: "مجموعة التصدير",
     theList: "القائمة",
-    footerListBlurb: "ملاحظات عن التحميص والمنشأ وأخبار البيت.",
+    footerListBlurb: "اشترك لتصلك أحدث منتجاتنا وعروضنا المميزة مباشرة إلى بريدك الإلكتروني.",
     rights: "جميع الحقوق محفوظة.",
     privacy: "الخصوصية",
     terms: "الشروط",

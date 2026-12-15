@@ -607,7 +607,8 @@ body:has(.announcement-bar) .site-header {
 }
 
 .hero-marquee {
-  animation: hero-marquee 28s linear infinite;
+  animation: hero-marquee 40s linear infinite;
+  will-change: transform;
 }
 
 @keyframes hero-seal-spin {

@@ -144,10 +144,13 @@ export function HeroSlider({ banners: _banners }: { banners: Banner[] }) {
         </div>
       </section>
 
-      <div className="hero-marquee-wrap overflow-hidden border-y border-cream/10 bg-forest-dark py-4">
-        <div className="hero-marquee flex w-max items-center gap-10 pr-10">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex items-center gap-10" aria-hidden={copy === 1}>
+      <div
+        className="hero-marquee-wrap overflow-hidden border-y border-cream/10 bg-forest-dark py-4"
+        dir="ltr"
+      >
+        <div className="hero-marquee flex w-max items-center gap-10">
+          {[0, 1, 2, 3].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center gap-10" aria-hidden={copy > 0}>
               {marquee.map((item) => (
                 <div key={`${copy}-${item}`} className="flex items-center gap-10">
                   <span className="whitespace-nowrap text-sm uppercase tracking-[0.14em] text-cream">{item}</span>

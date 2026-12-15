@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProductCardSkeleton } from "@/components/ui/states";
 import { ShopView } from "@/features/shop/shop-view";
-import { localizedName, t } from "@/lib/i18n";
+import { localizedDescription, localizedName, t } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale-server";
 import { serverGet } from "@/lib/server-get";
 import type { Category } from "@/types/api";
@@ -30,7 +30,7 @@ export default async function CategoryShopPage({ params }: Props) {
   try {
     const data = await serverGet<Category>(`/categories/${category}/`);
     title = localizedName(locale, data);
-    description = data.description;
+    description = localizedDescription(locale, data) || undefined;
   } catch {
     /* still render the grid; API errors show inside ShopView */
   }

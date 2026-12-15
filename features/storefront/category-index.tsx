@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { SmartImage } from "@/components/ui/smart-image";
+import { useLocale } from "@/features/i18n/locale-provider";
 import { categoryCover } from "@/lib/category-media";
 import { cn } from "@/lib/cn";
+import { localizedDescription } from "@/lib/i18n";
 import type { Category } from "@/types/api";
 
 function pairsOf<T>(items: T[]) {
@@ -24,6 +26,8 @@ function CategoryTile({
   index: number;
   speed: number;
 }) {
+  const { locale } = useLocale();
+  const blurb = localizedDescription(locale, category);
   return (
     <Link href={`/shop/${category.slug}`} className="group block min-w-0">
       <div className="overflow-hidden">
@@ -43,9 +47,9 @@ function CategoryTile({
           <h3 className="font-display mt-1 text-2xl leading-tight text-cream transition group-hover:text-gold md:text-5xl">
             {category.name}
           </h3>
-          {category.description ? (
+          {blurb ? (
             <p className="font-subtitle mt-3 hidden max-w-md text-sm leading-relaxed text-cream md:line-clamp-2 md:block">
-              {category.description}
+              {blurb}
             </p>
           ) : null}
         </div>

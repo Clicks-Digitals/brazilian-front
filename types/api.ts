@@ -21,6 +21,7 @@ export type Category = {
   name_ar?: string;
   slug: string;
   description?: string;
+  description_ar?: string;
   image?: string | null;
   parent?: number | null;
   is_active?: boolean;

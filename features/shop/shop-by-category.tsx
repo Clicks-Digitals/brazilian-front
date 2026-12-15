@@ -8,7 +8,7 @@ import { ProductGrid } from "@/features/shop/product-card";
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/http";
 import { useLocale } from "@/features/i18n/locale-provider";
-import { localizedName } from "@/lib/i18n";
+import { localizedDescription, localizedName } from "@/lib/i18n";
 import { asPaginated, categorySlug } from "@/lib/settings";
 import type { Category, Product } from "@/types/api";
 
@@ -125,8 +125,8 @@ export function ShopByCategory() {
                 <div>
                   <p className="eyebrow text-gold">{String(index + 1).padStart(2, "0")}</p>
                   <h2 className="font-display mt-2 text-3xl text-cream md:text-4xl">{localizedName(locale, section.category)}</h2>
-                  {section.category.description ? (
-                    <p className="font-subtitle mt-3 max-w-xl text-sm text-cream">{section.category.description}</p>
+                  {localizedDescription(locale, section.category) ? (
+                    <p className="font-subtitle mt-3 max-w-xl text-sm text-cream">{localizedDescription(locale, section.category)}</p>
                   ) : null}
                 </div>
                 {section.category.slug !== "other" ? (

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SmartImage } from "@/components/ui/smart-image";
+import { useLocale } from "@/features/i18n/locale-provider";
 import { categoryCover } from "@/lib/category-media";
 import { cn } from "@/lib/cn";
+import { localizedDescription } from "@/lib/i18n";
 import type { Category } from "@/types/api";
 
 function countLabel(count?: number) {
@@ -13,9 +15,11 @@ function countLabel(count?: number) {
 }
 
 export function CategoryPreview({ categories }: { categories: Category[] }) {
+  const { locale } = useLocale();
   const [active, setActive] = useState(0);
   const current = categories[active] ?? categories[0];
   if (!current) return null;
+  const blurb = localizedDescription(locale, current);
 
   return (
     <>
@@ -87,8 +91,8 @@ export function CategoryPreview({ categories }: { categories: Category[] }) {
             className="aspect-[4/5] w-full bg-forest-dark"
             imgClassName="transition duration-500"
           />
-          {current.description ? (
-            <p className="font-subtitle mt-6 text-sm leading-relaxed text-cream">{current.description}</p>
+          {blurb ? (
+            <p className="font-subtitle mt-6 text-sm leading-relaxed text-cream">{blurb}</p>
           ) : null}
           <Link href={`/shop/${current.slug}`} className="link-arrow mt-5">
             Shop {current.name}

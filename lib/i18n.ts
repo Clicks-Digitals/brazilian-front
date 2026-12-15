@@ -327,7 +327,7 @@ export const MESSAGES = {
     marqueeSince: "منذ {year}",
     collection: "المجموعة",
     shopCoffee: "تسوق القهوة",
-    shopCoffeeBlurb: "تحميصات للجزوة والفلتر والإسبريسو والكبسولات — كما يُحضَّر في البيت.",
+    shopCoffeeBlurb: "تشكيلة متنوعة من أجود خلطاتنا، اختيرت بعناية لتستمتع بقهوتك المفضلة، على طريقتك.",
     addToCart: "أضف إلى السلة",
     adding: "جاري الإضافة",
     soldOut: "نفدت الكمية",
@@ -564,4 +564,13 @@ export function localizedName(
   if (!item) return "";
   if (locale === "ar" && item.name_ar) return item.name_ar;
   return item.name || item.name_ar || "";
+}
+
+export function localizedDescription(
+  locale: Locale,
+  item?: { description?: string; description_ar?: string } | null,
+) {
+  if (!item) return "";
+  if (locale === "ar" && item.description_ar) return item.description_ar;
+  return item.description || item.description_ar || "";
 }

@@ -96,40 +96,36 @@ export function ProductRail({
 }
 
 export function PromoBanner({ banners }: { banners: Banner[] }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const banner = banners[0];
+  const isAr = locale === "ar";
+  const title = isAr ? t("dripTitle") : banner?.title || t("dripTitle");
+  const blurb = isAr ? t("dripBlurb") : banner?.subtitle || t("dripBlurb");
+  const cta = isAr ? t("dripCta") : banner?.cta_label || t("dripCta");
   return (
     <section id="home-banner" className="relative my-8 w-full overflow-hidden bg-forest text-cream">
       <BrandPattern kind="waves" className="absolute -start-8 top-6 w-[min(40vw,16rem)] opacity-[0.2]" />
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-16 md:py-24">
-        <div className="relative z-20 max-w-xl">
+        <div className="relative z-20 max-w-xl text-start" dir={isAr ? "rtl" : "ltr"}>
           <p className="eyebrow text-gold">{t("season")}</p>
           <span className="mt-4 block h-px w-10 bg-gold/80" />
           <h2 className="font-display mt-5 text-4xl leading-[1.08] text-cream md:text-6xl">
-            {banner?.title || t("roastedForTheHouseCup")}
+            {title}
           </h2>
-          {banner?.subtitle ? (
-            <p className="font-subtitle mt-5 max-w-md text-base leading-relaxed text-cream">{banner.subtitle}</p>
+          {blurb ? (
+            <p className="font-subtitle mt-5 max-w-md text-base leading-relaxed text-cream">{blurb}</p>
           ) : null}
-          {banner?.cta_label ? (
-            <div className="mt-8">
-              <Button variant="gold" href={promoHref(banner.cta_url)}>
-                {banner.cta_label}
-              </Button>
-            </div>
-          ) : (
-            <div className="mt-8">
-              <Button variant="gold" href="/shop">
-                {t("shopTheCollection")}
-              </Button>
-            </div>
-          )}
+          <div className="mt-8">
+            <Button variant="gold" href={promoHref(banner?.cta_url)}>
+              {cta}
+            </Button>
+          </div>
         </div>
         <div className="relative mx-auto w-full max-w-[22rem] md:max-w-[30rem]">
           <div className="relative overflow-hidden rounded-[1.75rem] border border-gold/30 shadow-[0_24px_60px_rgba(8,24,18,0.35)]">
             <SmartImage
               src="/assets/categories/turkish-coffee.jpg"
-              alt={banner?.title || t("roastedForTheHouseCup")}
+              alt={title}
               fit="cover"
               className="aspect-[4/5] w-full"
             />

@@ -119,19 +119,17 @@ export function HeroSlider({ banners: _banners }: { banners: Banner[] }) {
             isAr ? "justify-end" : "justify-start",
           )}
         >
-          <div className={cn("max-w-xl", isAr ? "text-right" : "text-left")}>
+          <div
+            className={cn("max-w-xl", isAr ? "text-right" : "text-left")}
+            dir={isAr ? "rtl" : "ltr"}
+          >
             <h1 className="font-display text-[2.15rem] font-bold leading-[1.12] text-white sm:text-5xl md:text-6xl">
               {isAr ? BRAND.nameAr : BRAND.name}
             </h1>
             <p className="mt-3 font-subtitle text-base text-white/90 md:text-xl">
               {isAr ? BRAND.name : BRAND.nameAr}
             </p>
-            <p
-              className={cn(
-                "font-subtitle mt-5 max-w-md text-sm leading-relaxed text-white md:text-base",
-                isAr && "ms-auto",
-              )}
-            >
+            <p className="font-subtitle mt-5 max-w-lg whitespace-pre-line text-sm leading-relaxed text-white md:text-base">
               {t("heroCopy", { year: BRAND.established })}
             </p>
             <Link

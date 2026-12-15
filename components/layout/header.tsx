@@ -49,7 +49,10 @@ export function Header({
     { href: "/contact", label: t("contact") },
   ];
 
-  const navCategories = categories.filter((c) => c.show_in_nav !== false && c.is_active !== false).slice(0, 8);
+  const navCategories = [...categories]
+    .filter((c) => c.show_in_nav !== false && c.is_active !== false)
+    .sort((a, b) => (a.display_order ?? 99) - (b.display_order ?? 99))
+    .slice(0, 8);
 
   useEffect(() => {
     const el = headerRef.current;

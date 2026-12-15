@@ -29,7 +29,7 @@ export function AboutView() {
           ) : (
             <p className="mt-2 text-lg text-cream md:text-xl">{BRAND.name}</p>
           )}
-          <h1 className="font-subtitle mt-8 max-w-xl text-base leading-relaxed text-cream md:text-lg">
+          <h1 className="font-subtitle mt-8 max-w-xl whitespace-pre-line text-base leading-relaxed text-cream md:text-lg">
             {t("aboutHero", { year: BRAND.established })}
           </h1>
           <div className="mt-8">
@@ -63,7 +63,7 @@ export function AboutView() {
               {t("millHeadline")}
             </h2>
             <span className="mt-6 block h-px w-14 bg-gold" />
-            <p className="font-subtitle mt-6 max-w-xl text-base leading-relaxed text-cream md:text-lg">
+            <p className="font-subtitle mt-6 max-w-xl whitespace-pre-line text-base leading-relaxed text-cream md:text-lg">
               {t("millHeritage")}
             </p>
             <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
@@ -137,7 +137,7 @@ export function AboutView() {
           <div className="max-w-xl">
             <p className="eyebrow text-gold">{t("branches")}</p>
             <h2 className="font-display mt-3 text-3xl text-cream md:text-5xl">{t("findTheHouse")}</h2>
-            <p className="font-subtitle mt-5 text-base leading-relaxed text-cream">{t("branchesBlurb")}</p>
+            <p className="font-subtitle mt-5 whitespace-pre-line text-base leading-relaxed text-cream">{t("branchesBlurb")}</p>
           </div>
 
           <div className="mt-14 grid gap-x-12 gap-y-3 md:grid-cols-2">

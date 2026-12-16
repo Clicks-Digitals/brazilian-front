@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const PANEL_URL = (process.env.NEXT_PUBLIC_PANEL_URL || "https://brazilian-panel.vercel.app").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   transpilePackages: ["react-globe.gl", "globe.gl", "three-globe", "three"],
   async redirects() {
@@ -7,6 +9,8 @@ const nextConfig: NextConfig = {
       { source: "/our-story", destination: "/about", permanent: false },
       { source: "/journal", destination: "/articles", permanent: false },
       { source: "/journal/:slug", destination: "/articles/:slug", permanent: false },
+      { source: "/admin", destination: `${PANEL_URL}/admin`, permanent: false },
+      { source: "/admin/:path*", destination: `${PANEL_URL}/admin/:path*`, permanent: false },
     ];
   },
   async rewrites() {
